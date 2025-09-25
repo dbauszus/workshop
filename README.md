@@ -40,6 +40,44 @@ create workspace
         "attribution": {
           "© OpenStreetMap": "http://www.openstreetmap.org/copyright"
         }
+      },
+      "locations": {
+        "dbs": "NEON",
+        "display": true,
+        "format": "wkt",
+        "table": "locations",
+        "geom": "geom",
+        "srid": "4326",
+        "qID": "id",
+        "draw": {
+          "polygon": true
+        },
+        "infoj": [
+          {
+            "type": "geometry",
+            "display": true,
+            "field": "geom",
+            "fieldfx": "ST_asGeoJSON(geom)",
+            "dependents": [
+              "pin"
+            ],
+            "edit": {
+              "geometry": true
+            }
+          },
+          {
+            "type": "pin",
+            "label": "ST_PointOnSurface",
+            "field": "pin",
+            "fieldfx": "ARRAY[ST_X(ST_PointOnSurface(geom)),ST_Y(ST_PointOnSurface(geom))]"
+          },
+          {
+            "title": "Notes",
+            "field": "notes",
+            "type": "textarea",
+            "edit": true
+          }
+        ]
       }
     }
   }
